@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kompres Ukuran Foto Online Gratis di Bawah 200KB - NusaTools</title>
+  <meta name="description" content="Kecilkan ukuran file foto JPG dan PNG secara online gratis untuk syarat pendaftaran CPNS, BUMN, dan lamaran kerja. Aman diproses langsung di browser." />
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-lg font-bold text-white flex items-center gap-2">← <span class="text-emerald-400">NusaTools</span></a>
+      <span class="text-xs text-slate-400">Image Compressor</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white">Kompres Ukuran Foto Online</h1>
+      <p class="text-slate-400 text-sm mt-2">Perkecil ukuran MB menjadi KB tanpa mengunggah foto ke server (100% privasi terjaga).</p>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-5">
+      <input type="file" id="imgInput" accept="image/jpeg, image/png, image/webp" onchange="processImage()"
+        class="block w-full text-sm text-slate-400 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-emerald-600 file:text-white hover:file:bg-emerald-500 cursor-pointer" />
+
+      <div>
+        <div class="flex justify-between text-xs text-slate-400 mb-1">
+          <span>Tingkat Kualitas Gambar:</span>
+          <span id="qualText" class="text-emerald-400 font-bold">70%</span>
+        </div>
+        <input type="range" id="qualSlider" min="10" max="95" value="70" oninput="document.getElementById('qualText').textContent = this.value + '%'; processImage();"
+          class="w-full accent-emerald-500" />
+      </div>
+
+      <div id="previewBox" class="hidden pt-4 border-t border-slate-800 space-y-4">
+        <div class="grid grid-cols-2 gap-4 text-center text-sm">
+          <div class="bg-slate-950 p-3 rounded-lg border border-slate-800">
+            <span class="text-xs text-slate-500 block">Ukuran Awal</span>
+            <strong id="origSize" class="text-rose-400">-</strong>
+          </div>
+          <div class="bg-slate-950 p-3 rounded-lg border border-slate-800">
+            <span class="text-xs text-slate-500 block">Ukuran Setelah Kompres</span>
+            <strong id="newSize" class="text-emerald-400">-</strong>
+          </div>
+        </div>
+        <a id="downloadBtn" download="foto-kompres-nusatools.jpg"
+          class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-lg transition">
+          Unduh Hasil Foto
+        </a>
+      </div>
+    </div>
+
+    <article class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 text-sm text-slate-400 space-y-3 leading-relaxed">
+      <h2 class="text-lg font-bold text-white">Tips Mengecilkan Ukuran Foto untuk Pendaftaran CPNS & BUMN</h2>
+      <p>
+        Portal pendaftaran kerja maupun seleksi instansi pemerintah umumnya membatasi ukuran maksimal unggahan pas foto atau scan KTP antara <strong>100 KB hingga 300 KB</strong>. Dengan menggeser tingkat kualitas di atas ke angka 60%–75%, ukuran file yang semula beberapa Megabyte akan menyusut drastis namun tulisan dan wajah tetap terbaca jelas.
+      </p>
+    </article>
+  </main>
+
+  <script>
+    function processImage() {
+      const file = document.getElementById('imgInput').files[0];
+      if (!file) return;
+
+      document.getElementById('origSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
+      const quality = parseInt(document.getElementById('qualSlider').value) / 100;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxWidth = 1280;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          canvas.toBlob(function(blob) {
+            document.getElementById('newSize').textContent = (blob.size / 1024).toFixed(1) + ' KB';
+            const url = URL.createObjectURL(blob);
+            document.getElementById('downloadBtn').href = url;
+            document.getElementById('previewBox').classList.remove('hidden');
+          }, 'image/jpeg', quality);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+  </script>
+</body>
+</html>

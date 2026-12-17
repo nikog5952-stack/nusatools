@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Surat Lamaran Kerja Bahasa Indonesia Otomatis - NusaTools</title>
+  <meta name="description" content="Buat surat lamaran kerja formal dan rapi secara otomatis gratis. Tinggal isi data diri, langsung jadi dan siap cetak atau salin." />
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-lg font-bold text-white flex items-center gap-2">← <span class="text-emerald-400">NusaTools</span></a>
+      <span class="text-xs text-slate-400">Document Generator</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white">Generator Surat Lamaran Kerja</h1>
+      <p class="text-slate-400 text-sm mt-2">Isi formulir di bawah ini untuk menyusun format surat lamaran kerja resmi secara otomatis.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-3 text-sm">
+        <input type="text" id="kota" placeholder="Kota & Tanggal (cth: Surabaya, 17 Desember 2026)" oninput="generateSurat()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input type="text" id="perusahaan" placeholder="Nama Perusahaan Tujuan" oninput="generateSurat()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input type="text" id="posisi" placeholder="Posisi yang Dilamar (cth: Admin Gudang)" oninput="generateSurat()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input type="text" id="nama" placeholder="Nama Lengkap Anda" oninput="generateSurat()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input type="text" id="pendidikan" placeholder="Pendidikan Terakhir (cth: S1 Manajemen)" oninput="generateSurat()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input type="text" id="kontak" placeholder="No. HP / WhatsApp & Email" oninput="generateSurat()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+        <input type="text" id="alamat" placeholder="Alamat Domisili" oninput="generateSurat()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white" />
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex flex-col justify-between space-y-4">
+        <textarea id="hasilSurat" rows="15" readonly class="w-full bg-slate-950 border border-slate-800 rounded-lg p-4 text-xs text-slate-300 font-serif leading-relaxed"></textarea>
+        <button onclick="copySurat()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2.5 rounded-lg text-sm transition">
+          Salin Teks Surat
+        </button>
+      </div>
+    </div>
+
+    <article class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 text-sm text-slate-400 space-y-3 leading-relaxed">
+      <h2 class="text-lg font-bold text-white">Struktur Surat Lamaran Kerja yang Baik</h2>
+      <p>
+        Surat lamaran kerja yang efektif harus mencantumkan tanggal penulisan, tujuan HRD perusahaan secara jelas, posisi yang dilamar, ringkasan kualifikasi pendidikan, serta lampiran dokumen pendukung seperti CV, ijazah terakhir, dan pas foto.
+      </p>
+    </article>
+  </main>
+
+  <script>
+    function generateSurat() {
+      const kota = document.getElementById('kota').value || '[Kota, Tanggal]';
+      const perusahaan = document.getElementById('perusahaan').value || '[Nama Perusahaan]';
+      const posisi = document.getElementById('posisi').value || '[Posisi Dilamar]';
+      const nama = document.getElementById('nama').value || '[Nama Lengkap Anda]';
+      const pendidikan = document.getElementById('pendidikan').value || '[Pendidikan Terakhir]';
+      const kontak = document.getElementById('kontak').value || '[No. HP / Email]';
+      const alamat = document.getElementById('alamat').value || '[Alamat Lengkap]';
+
+      const template = `${kota}
+
+Hal: Lamaran Pekerjaan
+Yth. HRD ${perusahaan}
+Di Tempat
+
+Dengan hormat,
+
+Berdasarkan informasi lowongan pekerjaan yang saya peroleh, saya bermaksud mengajukan lamaran pekerjaan untuk mengisi posisi ${posisi} di ${perusahaan}.
+
+Berikut adalah data singkat mengenai diri saya:
+Nama Lengkap : ${nama}
+Pendidikan   : ${pendidikan}
+Alamat       : ${alamat}
+Kontak       : ${kontak}
+
+Saya memiliki motivasi kerja yang tinggi, mampu bekerja secara mandiri maupun dalam tim, serta siap mempelajari hal baru untuk memberikan kontribusi terbaik bagi perusahaan.
+
+Sebagai bahan pertimbangan, saya lampirkan berkas pendukung berupa Daftar Riwayat Hidup (CV), fotokopi ijazah, transkrip nilai, serta dokumen relevan lainnya.
+
+Demikian surat lamaran ini saya sampaikan. Besar harapan saya untuk dapat diberikan kesempatan mengikuti tahap wawancara. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih.
+
+Hormat saya,
+
+
+${nama}`;
+
+      document.getElementById('hasilSurat').value = template;
+    }
+
+    function copySurat() {
+      const el = document.getElementById('hasilSurat');
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert('Teks surat berhasil disalin! Silakan tempel ke Word atau Google Docs.');
+    }
+
+    generateSurat();
+  </script>
+</body>
+</html>

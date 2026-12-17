@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Harga Jual & Potongan Admin Shopee / TikTok Shop - NusaTools</title>
+  <meta name="description" content="Hitung harga jual produk agar tidak boncos terkena potongan biaya admin marketplace, gratis ongkir XTRA, dan biaya layanan secara otomatis." />
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-lg font-bold text-white flex items-center gap-2">← <span class="text-emerald-400">NusaTools</span></a>
+      <span class="text-xs text-slate-400">Seller & UMKM Calculator</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-6">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white">Kalkulator Harga Jual & Potongan Marketplace</h1>
+      <p class="text-slate-400 text-sm mt-2">Tentukan harga jual ideal agar keuntungan bersih tetap aman setelah dipotong biaya admin platform.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Modal Produk + Packing (Rp)</label>
+          <input type="number" id="modal" value="50000" oninput="hitungCuan()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Target Untung Bersih (Rp)</label>
+          <input type="number" id="targetUntung" value="15000" oninput="hitungCuan()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Biaya Admin (%)</label>
+            <input type="number" id="biayaAdmin" value="6.5" step="0.1" oninput="hitungCuan()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Program Promo / Ongkir (%)</label>
+            <input type="number" id="biayaPromo" value="4.0" step="0.1" oninput="hitungCuan()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Biaya Proses Pesanan Tetap (Rp)</label>
+          <input type="number" id="biayaTetap" value="1250" oninput="hitungCuan()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2.5 text-white" />
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-col justify-center space-y-4">
+        <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-center">
+          <span class="text-xs text-emerald-400 font-semibold uppercase tracking-wider">Rekomendasi Harga Jual</span>
+          <div id="hargaJual" class="text-3xl font-extrabold text-white mt-1">Rp 0</div>
+        </div>
+
+        <div class="space-y-2 text-sm border-t border-slate-800 pt-4">
+          <div class="flex justify-between">
+            <span class="text-slate-400">Total Potongan Marketplace:</span>
+            <span id="totalPotongan" class="text-rose-400 font-semibold">Rp 0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Dana Cair ke Saldo Penjual:</span>
+            <span id="danaCair" class="text-slate-200 font-semibold">Rp 0</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-slate-400">Margin Keuntungan Bersih:</span>
+            <span id="persenMargin" class="text-emerald-400 font-semibold">0%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <article class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 text-sm text-slate-400 space-y-3 leading-relaxed">
+      <h2 class="text-lg font-bold text-white">Mengapa Banyak Seller Rugi Meski Penjualan Ramai?</h2>
+      <p>
+        Kesalahan paling sering dilakukan pedagang online pemula adalah menghitung margin hanya dari harga modal ditambah persentase untung, tanpa memperhitungkan bahwa <strong>biaya admin marketplace dihitung dari harga jual akhir</strong>, bukan dari harga modal. Dengan rumus kalkulator di atas, seluruh potongan persentase maupun biaya tetap per pesanan sudah dikompensasi ke dalam harga tayang produk.
+      </p>
+    </article>
+  </main>
+
+  <script>
+    function formatRupiah(angka) {
+      return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+    }
+
+    function hitungCuan() {
+      const modal = parseFloat(document.getElementById('modal').value) || 0;
+      const untung = parseFloat(document.getElementById('targetUntung').value) || 0;
+      const adminPct = parseFloat(document.getElementById('biayaAdmin').value) || 0;
+      const promoPct = parseFloat(document.getElementById('biayaPromo').value) || 0;
+      const tetap = parseFloat(document.getElementById('biayaTetap').value) || 0;
+
+      const totalPersenPotongan = (adminPct + promoPct) / 100;
+      if (totalPersenPotongan >= 1) return;
+
+      const hargaTayang = (modal + untung + tetap) / (1 - totalPersenPotongan);
+      const potongan = (hargaTayang * totalPersenPotongan) + tetap;
+      const cair = hargaTayang - potongan;
+      const margin = hargaTayang > 0 ? ((untung / hargaTayang) * 100).toFixed(1) : 0;
+
+      document.getElementById('hargaJual').textContent = formatRupiah(hargaTayang);
+      document.getElementById('totalPotongan').textContent = '- ' + formatRupiah(potongan);
+      document.getElementById('danaCair').textContent = formatRupiah(cair);
+      document.getElementById('persenMargin').textContent = margin + '%';
+    }
+
+    hitungCuan();
+  </script>
+</body>
+</html>

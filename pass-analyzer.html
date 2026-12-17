@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tes Kekuatan Password & Generator Kata Sandi Aman - NusaTools</title>
+  <meta name="description" content="Uji ketahanan password Anda terhadap serangan brute-force dan buat kata sandi acak super aman langsung di browser tanpa dikirim ke server." />
+  <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-lg font-bold text-white flex items-center gap-2">
+        ← <span class="text-emerald-400">NusaTools</span>
+      </a>
+      <span class="text-xs text-slate-400">Client-Side Security</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+    <div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white">Password Entropy & Generator</h1>
+      <p class="text-slate-400 text-sm mt-2">
+        100% diproses di perangkat Anda. Kata sandi tidak pernah dikirim atau disimpan ke server mana pun.
+      </p>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
+      <label class="block text-sm font-semibold text-white">Uji Kekuatan Kata Sandi:</label>
+      <input type="text" id="passInput" oninput="analyzePass()" placeholder="Ketik password untuk diuji..."
+        class="w-full bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-white font-mono focus:outline-none focus:border-emerald-500" />
+      
+      <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+        <div id="strengthBar" class="h-full w-0 bg-rose-500 transition-all duration-300"></div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2 text-sm">
+        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800">
+          <span class="text-xs text-slate-500 block">Status Keamanan</span>
+          <strong id="statusText" class="text-slate-300">-</strong>
+        </div>
+        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800">
+          <span class="text-xs text-slate-500 block">Nilai Entropi</span>
+          <strong id="entropyText" class="text-slate-300">0 bits</strong>
+        </div>
+        <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 col-span-2 sm:col-span-1">
+          <span class="text-xs text-slate-500 block">Estimasi Bobol (Brute-Force)</span>
+          <strong id="crackTimeText" class="text-emerald-400">-</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-base font-bold text-white">Generator Password Kriptografis</h2>
+        <span id="lenLabel" class="text-xs bg-slate-800 px-2.5 py-1 rounded text-emerald-400 font-mono">16 Karakter</span>
+      </div>
+      
+      <input type="range" id="lenSlider" min="8" max="32" value="16" oninput="document.getElementById('lenLabel').textContent = this.value + ' Karakter'; generatePass();"
+        class="w-full accent-emerald-500" />
+
+      <div class="flex gap-2">
+        <input type="text" id="generatedOutput" readonly
+          class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-4 py-3 text-emerald-400 font-mono text-sm" />
+        <button onclick="copyPass()" class="bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          Salin
+        </button>
+        <button onclick="generatePass()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium">
+          Buat Baru
+        </button>
+      </div>
+    </div>
+
+    <article class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 text-sm text-slate-400 space-y-3 leading-relaxed">
+      <h2 class="text-lg font-bold text-white">Cara Membuat Kata Sandi yang Sulit Ditembus Peretas</h2>
+      <p>
+        Perangkat keras peretas modern mampu menebak miliaran kombinasi kata sandi setiap detiknya menggunakan metode <em>brute-force</em> dan kamus kata umum. Kata sandi dengan panjang di bawah 8 karakter dapat ditembus dalam hitungan detik.
+      </p>
+      <p>
+        Gunakan minimal <strong>12 hingga 16 karakter</strong> yang menggabungkan huruf besar, huruf kecil, angka, dan simbol acak, serta hindari menggunakan tanggal lahir atau nama pribadi.
+      </p>
+    </article>
+  </main>
+
+  <script>
+    function analyzePass() {
+      const pwd = document.getElementById('passInput').value;
+      const bar = document.getElementById('strengthBar');
+      const status = document.getElementById('statusText');
+      const entropyEl = document.getElementById('entropyText');
+      const crackEl = document.getElementById('crackTimeText');
+
+      if (!pwd) {
+        bar.style.width = '0%';
+        status.textContent = '-';
+        entropyEl.textContent = '0 bits';
+        crackEl.textContent = '-';
+        return;
+      }
+
+      let pool = 0;
+      if (/[a-z]/.test(pwd)) pool += 26;
+      if (/[A-Z]/.test(pwd)) pool += 26;
+      if (/[0-9]/.test(pwd)) pool += 10;
+      if (/[^a-zA-Z0-9]/.test(pwd)) pool += 32;
+
+      const entropy = Math.round(pwd.length * Math.log2(pool || 1));
+      entropyEl.textContent = `${entropy} bits`;
+
+      const guesses = Math.pow(pool || 1, pwd.length);
+      const seconds = guesses / 1e10;
+
+      let timeStr = '';
+      if (seconds < 1) timeStr = 'Instan (< 1 detik)';
+      else if (seconds < 60) timeStr = `${Math.round(seconds)} detik`;
+      else if (seconds < 3600) timeStr = `${Math.round(seconds / 60)} menit`;
+      else if (seconds < 86400) timeStr = `${Math.round(seconds / 3600)} jam`;
+      else if (seconds < 31536000) timeStr = `${Math.round(seconds / 86400)} hari`;
+      else if (seconds < 31536000 * 1000) timeStr = `${Math.round(seconds / 31536000)} tahun`;
+      else timeStr = 'Jutaan tahun (Sangat Aman)';
+
+      crackEl.textContent = timeStr;
+
+      if (entropy < 40) {
+        bar.style.width = '25%';
+        bar.className = 'h-full bg-rose-500 transition-all';
+        status.textContent = 'Sangat Lemah';
+      } else if (entropy < 60) {
+        bar.style.width = '50%';
+        bar.className = 'h-full bg-amber-500 transition-all';
+        status.textContent = 'Sedang';
+      } else if (entropy < 80) {
+        bar.style.width = '75%';
+        bar.className = 'h-full bg-blue-500 transition-all';
+        status.textContent = 'Kuat';
+      } else {
+        bar.style.width = '100%';
+        bar.className = 'h-full bg-emerald-500 transition-all';
+        status.textContent = 'Sangat Kuat';
+      }
+    }
+
+    function generatePass() {
+      const len = parseInt(document.getElementById('lenSlider').value);
+      const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+-=[]{}|;:,.<>?';
+      const array = new Uint32Array(len);
+      window.crypto.getRandomValues(array);
+      let result = '';
+      for (let i = 0; i < len; i++) {
+        result += chars[array[i] % chars.length];
+      }
+      document.getElementById('generatedOutput').value = result;
+    }
+
+    function copyPass() {
+      const out = document.getElementById('generatedOutput');
+      out.select();
+      navigator.clipboard.writeText(out.value);
+      alert('Password berhasil disalin!');
+    }
+
+    generatePass();
+  </script>
+</body>
+</html>

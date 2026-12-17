@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaTools - Alat Bantu Digital, Keamanan Web & Utilitas Online Gratis</title>
+  <meta name="description" content="Kumpulan alat bantu online modern gratis: Cek keamanan DNS & email domain, analisis password, kompres foto CPNS, kalkulator admin marketplace, dan pembuat surat lamaran." />
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-emerald-500 selection:text-white flex flex-col min-h-screen">
+
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+        <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+        Nusa<span class="text-emerald-400">Tools</span>
+      </a>
+      <nav class="text-sm text-slate-400 flex gap-4">
+        <a href="#keamanan" class="hover:text-white transition">Keamanan</a>
+        <a href="#utilitas" class="hover:text-white transition">Utilitas</a>
+        <a href="about.html" class="hover:text-white transition">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-12 flex-1">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="px-3 py-1 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full">
+        100% Gratis • Client-Side Aman • Tanpa Login
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-white mt-4 leading-tight">
+        Semua Alat Bantu Web & Produktivitas dalam Satu Tempat
+      </h1>
+      <p class="text-slate-400 mt-3 text-sm sm:text-base">
+        Selesaikan pekerjaan harian, hitung margin jualan, kompres dokumen pendaftaran, hingga audit keamanan website langsung dari browser.
+      </p>
+
+      <!-- Live Search Box -->
+      <div class="mt-6 max-w-md mx-auto">
+        <input type="text" id="searchTool" oninput="filterTools()" placeholder="Cari alat (cth: dns, foto, surat, shopee, password)..."
+          class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-emerald-500" />
+      </div>
+    </div>
+
+    <!-- Kategori 1: Cybersecurity -->
+    <section id="keamanan" class="mb-12 tool-section">
+      <h2 class="text-lg font-semibold text-white mb-4 border-l-4 border-emerald-500 pl-3">
+        Keamanan Web & Siber
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="dns-checker.html" class="tool-card group block p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-emerald-500/50 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-blue-500/10 text-blue-400">Network Security</span>
+            <span class="text-slate-500 group-hover:text-emerald-400 transition">→</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3 group-hover:text-emerald-400 transition">DNS & Email Security Checker</h3>
+          <p class="text-sm text-slate-400 mt-1">Audit catatan DNS (A, MX, TXT) serta cek perlindungan anti-spoofing SPF & DMARC pada domain website Anda.</p>
+        </a>
+
+        <a href="pass-analyzer.html" class="tool-card group block p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-emerald-500/50 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400">Kriptografi</span>
+            <span class="text-slate-500 group-hover:text-emerald-400 transition">→</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3 group-hover:text-emerald-400 transition">Password Entropy & Generator</h3>
+          <p class="text-sm text-slate-400 mt-1">Uji seberapa lama kata sandi Anda bisa ditembus serangan brute-force dan buat password acak berstandar tinggi.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Kategori 2: Utilitas File, Bisnis & Dokumen -->
+    <section id="utilitas" class="mb-16 tool-section">
+      <h2 class="text-lg font-semibold text-white mb-4 border-l-4 border-blue-500 pl-3">
+        Utilitas Dokumen, Gambar & Bisnis
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <a href="kompres-foto.html" class="tool-card group block p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-blue-500/50 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-amber-500/10 text-amber-400">Image Tool</span>
+            <span class="text-slate-500 group-hover:text-blue-400 transition">→</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3 group-hover:text-blue-400 transition">Kompres Ukuran Foto (CPNS/BUMN)</h3>
+          <p class="text-sm text-slate-400 mt-1">Kecilkan ukuran file foto JPG/PNG di bawah 200KB tanpa pecah langsung di browser tanpa unggah ke server.</p>
+        </a>
+
+        <a href="buat-surat.html" class="tool-card group block p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-blue-500/50 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-purple-500/10 text-purple-400">Dokumen</span>
+            <span class="text-slate-500 group-hover:text-blue-400 transition">→</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3 group-hover:text-blue-400 transition">Generator Surat Lamaran Kerja</h3>
+          <p class="text-sm text-slate-400 mt-1">Buat draf surat lamaran kerja formal berbahasa Indonesia yang rapi dalam hitungan detik dan siap salin/cetak.</p>
+        </a>
+
+        <a href="kalkulator-cuan.html" class="tool-card group block p-6 bg-slate-900 border border-slate-800 rounded-xl hover:border-blue-500/50 transition">
+          <div class="flex justify-between items-start">
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-rose-500/10 text-rose-400">Bisnis & UMKM</span>
+            <span class="text-slate-500 group-hover:text-blue-400 transition">→</span>
+          </div>
+          <h3 class="text-lg font-bold text-white mt-3 group-hover:text-blue-400 transition">Kalkulator Potongan Admin Shopee/TikTok</h3>
+          <p class="text-sm text-slate-400 mt-1">Hitung harga jual produk dan margin bersih otomatis agar tidak rugi terkena biaya admin marketplace.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Artikel SEO -->
+    <section class="bg-slate-900/50 border border-slate-800 rounded-xl p-6 sm:p-8 text-sm text-slate-400 space-y-4 leading-relaxed">
+      <h2 class="text-xl font-bold text-white">Platform Utilitas Digital Aman Berbasis Browser</h2>
+      <p>
+        NusaTools hadir sebagai solusi praktis bagi pelajar, pelamar kerja, pemilik UMKM, hingga pengembang web di Indonesia. Seluruh alat bantu di situs ini dirancang menggunakan teknologi pemrosesan sisi klien (<em>client-side</em>), sehingga file foto, perhitungan bisnis, maupun kata sandi yang Anda proses tidak pernah tersimpan di server kami.
+      </p>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-5xl mx-auto px-4 space-y-3">
+      <div class="flex flex-wrap justify-center gap-6">
+        <a href="about.html" class="hover:text-slate-300">Tentang Kami</a>
+        <a href="privacy.html" class="hover:text-slate-300">Kebijakan Privasi</a>
+        <a href="terms.html" class="hover:text-slate-300">Ketentuan Layanan</a>
+        <a href="contact.html" class="hover:text-slate-300">Kontak</a>
+      </div>
+      <p>© 2026 NusaTools. Hak Cipta Dilindungi Undang-Undang.</p>
+    </div>
+  </footer>
+
+  <script>
+    function filterTools() {
+      const q = document.getElementById('searchTool').value.toLowerCase();
+      document.querySelectorAll('.tool-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

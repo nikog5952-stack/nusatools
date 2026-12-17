@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Keamanan DNS, SPF & DMARC Domain Online Gratis - NusaTools</title>
+  <meta name="description" content="Periksa catatan DNS (A, MX, TXT) dan audit keamanan email SPF serta DMARC domain Anda secara gratis untuk mencegah email spoofing dan phishing." />
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-900/70 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-lg font-bold text-white flex items-center gap-2">
+        ← <span class="text-emerald-400">NusaTools</span>
+      </a>
+      <span class="text-xs text-slate-400">DNS & Email Security Audit</span>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <h1 class="text-2xl sm:text-3xl font-bold text-white">DNS & Email Security Checker</h1>
+    <p class="text-slate-400 text-sm mt-2">
+      Masukkan nama domain (contoh: <code class="text-emerald-400">google.com</code> atau <code class="text-emerald-400">tokopedia.com</code>) untuk memeriksa catatan DNS dan perlindungan email anti-spoofing.
+    </p>
+
+    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+      <input type="text" id="domainInput" placeholder="Masukkan domain (tanpa https://)..." 
+        onkeydown="if(event.key==='Enter') checkDNS()"
+        class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-emerald-500" />
+      <button onclick="checkDNS()" id="btnCheck"
+        class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-3 rounded-lg transition">
+        Audit Domain
+      </button>
+    </div>
+
+    <div id="resultBox" class="hidden mt-8 space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div id="spfCard" class="p-4 rounded-xl border bg-slate-900"></div>
+        <div id="dmarcCard" class="p-4 rounded-xl border bg-slate-900"></div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-xl p-5">
+        <h3 class="font-bold text-white mb-3">Catatan DNS (A, MX, TXT)</h3>
+        <pre id="dnsRaw" class="text-xs text-slate-300 overflow-x-auto bg-slate-950 p-4 rounded-lg border border-slate-800 leading-relaxed"></pre>
+      </div>
+    </div>
+
+    <article class="mt-12 bg-slate-900/50 border border-slate-800 rounded-xl p-6 text-sm text-slate-400 space-y-4 leading-relaxed">
+      <h2 class="text-lg font-bold text-white">Apa Itu SPF dan DMARC dalam Keamanan Web?</h2>
+      <p>
+        Banyak pemilik website hanya fokus pada tampilan situs, tetapi melupakan keamanan konfigurasi DNS. Tanpa perlindungan yang tepat, peretas dapat mengirim email palsu mengatasnamakan domain Anda kepada pelanggan (teknik <em>email spoofing</em>).
+      </p>
+      <ul class="list-disc pl-5 space-y-2">
+        <li><strong class="text-slate-200">SPF (Sender Policy Framework):</strong> Menentukan server mail mana saja yang diizinkan mengirim email atas nama domain Anda.</li>
+        <li><strong class="text-slate-200">DMARC:</strong> Kebijakan lanjutan yang memberi tahu penerima email (seperti Gmail) apakah harus menolak atau mengkarantina email yang gagal melewati validasi SPF.</li>
+      </ul>
+      <p class="text-xs text-slate-500 pt-2 border-t border-slate-800">
+        Disclaimer: Alat ini hanya membaca data DNS publik yang tersedia secara terbuka untuk tujuan audit mandiri dan edukasi pertahanan siber.
+      </p>
+    </article>
+  </main>
+
+  <script>
+    async function fetchDNS(domain, type) {
+      const url = `https://dns.google{encodeURIComponent(domain)}&type=${type}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('Network error');
+      return res.json();
+    }
+
+    async function checkDNS() {
+      let domain = document.getElementById('domainInput').value.trim().toLowerCase();
+      domain = domain.replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      if (!domain || !domain.includes('.')) return alert('Masukkan nama domain yang valid (contoh: google.com)!');
+
+      const btn = document.getElementById('btnCheck');
+      btn.textContent = 'Memeriksa...';
+      btn.disabled = true;
+
+      try {
+        const [aData, mxData, txtData, dmarcData] = await Promise.all([
+          fetchDNS(domain, 'A'),
+          fetchDNS(domain, 'MX'),
+          fetchDNS(domain, 'TXT'),
+          fetchDNS(`_dmarc.${domain}`, 'TXT')
+        ]);
+
+        const txtRecords = (txtData.Answer || []).map(r => r.data.replace(/"/g, ''));
+        const spfRecord = txtRecords.find(r => r.startsWith('v=spf1'));
+
+        const spfCard = document.getElementById('spfCard');
+        if (spfRecord) {
+          spfCard.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10';
+          spfCard.innerHTML = `<div class="text-xs font-bold text-emerald-400">✓ SPF TERPASANG</div><p class="text-xs text-slate-300 mt-1 break-all">${spfRecord}</p>`;
+        } else {
+          spfCard.className = 'p-4 rounded-xl border border-rose-500/40 bg-rose-500/10';
+          spfCard.innerHTML = `<div class="text-xs font-bold text-rose-400">✕ SPF TIDAK DITEMUKAN</div><p class="text-xs text-slate-300 mt-1">Domain rentan terhadap pemalsuan pengirim email.</p>`;
+        }
+
+        const dmarcRecords = (dmarcData.Answer || []).map(r => r.data.replace(/"/g, ''));
+        const dmarcRecord = dmarcRecords.find(r => r.startsWith('v=DMARC1'));
+
+        const dmarcCard = document.getElementById('dmarcCard');
+        if (dmarcRecord) {
+          dmarcCard.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10';
+          dmarcCard.innerHTML = `<div class="text-xs font-bold text-emerald-400">✓ DMARC TERPASANG</div><p class="text-xs text-slate-300 mt-1 break-all">${dmarcRecord}</p>`;
+        } else {
+          dmarcCard.className = 'p-4 rounded-xl border border-amber-500/40 bg-amber-500/10';
+          dmarcCard.innerHTML = `<div class="text-xs font-bold text-amber-400">! DMARC BELUM ADA</div><p class="text-xs text-slate-300 mt-1">Disarankan menambahkan record _dmarc TXT untuk perlindungan penuh.</p>`;
+        }
+
+        let output = `=== A RECORDS (IP Address) ===\n`;
+        output += (aData.Answer || []).map(r => `${r.name} -> ${r.data} (TTL: ${r.TTL}s)`).join('\n') || 'Tidak ditemukan';
+        
+        output += `\n\n=== MX RECORDS (Mail Server) ===\n`;
+        output += (mxData.Answer || []).map(r => `${r.data}`).join('\n') || 'Tidak ditemukan';
+
+        output += `\n\n=== TXT RECORDS ===\n`;
+        output += txtRecords.join('\n') || 'Tidak ditemukan';
+
+        document.getElementById('dnsRaw').textContent = output;
+        document.getElementById('resultBox').classList.remove('hidden');
+      } catch (err) {
+        alert('Gagal mengambil data DNS. Pastikan koneksi internet aktif dan domain valid.');
+      } finally {
+        btn.textContent = 'Audit Domain';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
